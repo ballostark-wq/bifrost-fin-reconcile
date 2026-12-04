@@ -1,0 +1,37 @@
+{
+  "actorSpecification": 1,
+  "name": "invoice-bank-statement-ocr-erp-reconciler",
+  "title": "Invoice, Receipt & Bank Statement OCR to QuickBooks & Peppol",
+  "description": "Math-verified Invoice, Receipt & Bank Statement OCR API + MCP Server. Audits Decimal line totals, VAT/IBAN checksums & multi-page running balances; exports QuickBooks/Xero CSV, Peppol UBL 2.1, Factur-X CII & SAP Ariba cXML.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "webServerSchema": "./openapi.json",
+  "defaultMemoryMbytes": 512,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "input": "./input_schema.json",
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "Math-Reconciled Invoices, Receipts & Bank Statements + ERP/Peppol Exports",
+    "properties": {
+      "documents": {
+        "type": "string",
+        "title": "Math-Verified Document Records (JSON)",
+        "description": "Normalized invoices, receipts, and bank statements with VERIFIED_EXACT / DISCREPANCY_FLAGGED status and QuickBooks/Xero/Peppol export links.",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      },
+      "runMetrics": {
+        "type": "string",
+        "title": "Run & PPE Billing Audit Metrics",
+        "description": "Execution telemetry including digital vs OCR pages reconciled, $0 skipped duplicates/errors, and Zero-Retention status.",
+        "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_METRICS"
+      }
+    }
+  },
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

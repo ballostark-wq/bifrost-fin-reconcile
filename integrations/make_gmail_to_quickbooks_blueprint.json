@@ -1,0 +1,45 @@
+{
+  "name": "Gmail Invoice/Statement Attachment -> Bifrost Standby /reconcile -> QuickBooks & Slack Discrepancy Alert",
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-email:TriggerNewEmail",
+      "version": 1,
+      "parameters": {
+        "criteria": "has:attachment (invoice OR receipt OR statement) filename:(pdf OR jpg OR png)"
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "mapper": {
+        "url": "https://bifrost-data--invoice-bank-statement-ocr-erp-reconciler.apify.actor/reconcile",
+        "method": "POST",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer {{YOUR_APIFY_API_TOKEN}}" },
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"documents\":[{\"fileName\":\"{{1.attachments[].fileName}}\",\"base64Data\":\"{{base64(1.attachments[].data)}}\",\"documentTypeHint\":\"auto\"}],\"exportFormats\":[\"json\",\"quickbooks_csv\",\"xero_csv\",\"peppol_ubl_xml\"],\"strictMathReconciliation\":true}"
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "routes": [
+        {
+          "label": "Math Reconciled == TRUE -> Auto-Book to QuickBooks / Google Sheets",
+          "filter": { "condition": "{{2.data.records[1].math_reconciled}} == true" },
+          "targetModule": "quickbooks:CreateBill"
+        },
+        {
+          "label": "Math Reconciled == FALSE -> Slack Discrepancy Alert",
+          "filter": { "condition": "{{2.data.records[1].math_reconciled}} == false" },
+          "targetModule": "slack:CreateMessage"
+        }
+      ]
+    }
+  ]
+}

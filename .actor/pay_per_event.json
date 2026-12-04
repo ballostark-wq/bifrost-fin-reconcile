@@ -1,0 +1,30 @@
+{
+  "page-reconciled-digital": {
+    "eventTitle": "Reconciled Digital PDF Page (Vector + Math Audit + ERP/XML)",
+    "eventDescription": "Charged once per digital text-layer PDF page parsed, Decimal math-reconciled, and compiled to QuickBooks/Xero/Peppol/Factur-X/cXML. Corrupt, encrypted-locked, or duplicate SHA-256 files cost $0.00.",
+    "eventPriceUsd": 0.015,
+    "minimalMaxTotalChargeUsd": 0.15,
+    "tieredPricingUsd": {
+      "FREE": 0.015,
+      "BRONZE": 0.0135,
+      "SILVER": 0.01275,
+      "GOLD": 0.012,
+      "PLATINUM": 0.012,
+      "DIAMOND": 0.012
+    }
+  },
+  "page-reconciled-ocr": {
+    "eventTitle": "Reconciled Scanned/Image OCR Page (ONNX OCR + QR + Math Audit)",
+    "eventDescription": "Charged once per scanned PDF or camera receipt/invoice image page processed via local CPU OCR, barcode/EPC-QR reader, Decimal math guard, and ERP/XML compilers. Invalid or duplicate files cost $0.00.",
+    "eventPriceUsd": 0.03,
+    "minimalMaxTotalChargeUsd": 0.3,
+    "tieredPricingUsd": {
+      "FREE": 0.03,
+      "BRONZE": 0.027,
+      "SILVER": 0.0255,
+      "GOLD": 0.024,
+      "PLATINUM": 0.024,
+      "DIAMOND": 0.024
+    }
+  }
+}

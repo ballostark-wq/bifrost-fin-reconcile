@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bifrost-fin-reconcile"
+version = "1.0.1"
+description = "Math-verified Invoice, Receipt & Bank Statement OCR + Double-Entry Reconciler CLI & MCP (QuickBooks, Xero, Peppol UBL 2.1, Factur-X CII, Ariba cXML)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Bifrost Data Systems" }
+]
+keywords = [
+  "invoice-ocr",
+  "bank-statement-ocr",
+  "quickbooks",
+  "xero",
+  "peppol",
+  "factur-x",
+  "zugferd",
+  "cxml",
+  "mcp",
+  "accounting-reconciliation"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial :: Accounting"
+]
+dependencies = [
+  "httpx>=0.23.0,<1.0.0",
+  "pypdf>=4.0.0",
+  "pdfplumber>=0.11.0",
+  "pypdfium2>=4.25.0",
+  "Pillow>=10.0.0",
+  "opencv-python-headless>=4.9.0",
+  "numpy>=1.26.0",
+  "lxml>=5.0.0",
+  "cryptography>=41.0.0",
+  "reportlab>=4.0.0"
+]
+
+[project.optional-dependencies]
+ocr = [
+  "rapidocr-onnxruntime>=1.3.15",
+  "pytesseract>=0.3.10",
+  "pillow-heif>=0.16.0"
+]
+actor = [
+  "apify>=3.0.0,<5.0.0"
+]
+
+[project.scripts]
+bifrost-fin-reconcile = "cli:run_cli"
+
+[project.urls]
+Homepage = "https://apify.com/bifrost-data/invoice-bank-statement-ocr-erp-reconciler"
+Repository = "https://github.com/ballostark-wq/bifrost-fin-reconcile"
+"Hosted Standby Webhook & MCP" = "https://apify.com/bifrost-data/invoice-bank-statement-ocr-erp-reconciler"
+"n8n & Make Automation Playbooks" = "https://github.com/ballostark-wq/b2b-lead-automation-playbooks"
+
+[tool.setuptools]
+py-modules = ["cli"]
+packages = [
+  "src",
+  "src.billing",
+  "src.compilers",
+  "src.core",
+  "src.diagnostics",
+  "src.selftest",
+  "src.transports"
+]

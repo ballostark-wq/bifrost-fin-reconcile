@@ -1,0 +1,302 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": [
+      "document_id",
+      "sha256_hash",
+      "detected_type",
+      "extraction_route",
+      "page_count",
+      "currency",
+      "math_reconciled",
+      "reconciliation_status",
+      "discrepancy_rows",
+      "confidence_score",
+      "line_items",
+      "barcodes",
+      "export_files",
+      "processed_at"
+    ],
+    "properties": {
+      "document_id": {
+        "type": "string"
+      },
+      "file_name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "sha256_hash": {
+        "type": "string"
+      },
+      "is_duplicate_skipped": {
+        "type": "boolean"
+      },
+      "detected_type": {
+        "type": "string"
+      },
+      "extraction_route": {
+        "type": "string"
+      },
+      "digital_pages_count": {
+        "type": "integer"
+      },
+      "ocr_pages_count": {
+        "type": "integer"
+      },
+      "page_count": {
+        "type": "integer"
+      },
+      "currency": {
+        "type": "string"
+      },
+      "vendor_name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "vendor_tax_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "vendor_tax_id_valid": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "vendor_iban_or_account": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "vendor_iban_valid": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "customer_name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "customer_tax_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "customer_tax_id_valid": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "document_number": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "related_po_number": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "issue_date": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "due_date": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "subtotal": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "tax_total": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "tax_breakdown": {
+        "type": "array"
+      },
+      "discount_total": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "shipping_total": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "grand_total": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "opening_balance": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "total_debits": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "total_credits": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "closing_balance": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "math_reconciled": {
+        "type": "boolean"
+      },
+      "reconciliation_status": {
+        "type": "string"
+      },
+      "discrepancy_rows": {
+        "type": "array"
+      },
+      "confidence_score": {
+        "type": "number"
+      },
+      "line_items": {
+        "type": "array"
+      },
+      "barcodes": {
+        "type": "array"
+      },
+      "export_files": {
+        "type": "object"
+      },
+      "inline_exports": {
+        "type": "object"
+      },
+      "billing_audit": {
+        "type": "object"
+      },
+      "processed_at": {
+        "type": "string"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Math-Verified Financial Documents & ERP Exports",
+      "transformation": {
+        "fields": [
+          "detected_type",
+          "document_number",
+          "vendor_name",
+          "extraction_route",
+          "page_count",
+          "currency",
+          "subtotal",
+          "tax_total",
+          "grand_total",
+          "opening_balance",
+          "closing_balance",
+          "math_reconciled",
+          "reconciliation_status",
+          "confidence_score"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "detected_type": {
+            "label": "Type",
+            "format": "text"
+          },
+          "document_number": {
+            "label": "Document / Stmt #",
+            "format": "text"
+          },
+          "vendor_name": {
+            "label": "Vendor / Bank",
+            "format": "text"
+          },
+          "extraction_route": {
+            "label": "Route",
+            "format": "text"
+          },
+          "page_count": {
+            "label": "Pages",
+            "format": "number"
+          },
+          "currency": {
+            "label": "CCY",
+            "format": "text"
+          },
+          "subtotal": {
+            "label": "Subtotal",
+            "format": "number"
+          },
+          "tax_total": {
+            "label": "Tax",
+            "format": "number"
+          },
+          "grand_total": {
+            "label": "Grand Total",
+            "format": "number"
+          },
+          "opening_balance": {
+            "label": "Opening Bal",
+            "format": "number"
+          },
+          "closing_balance": {
+            "label": "Closing Bal",
+            "format": "number"
+          },
+          "math_reconciled": {
+            "label": "Math Verified",
+            "format": "boolean"
+          },
+          "reconciliation_status": {
+            "label": "Audit Status",
+            "format": "text"
+          },
+          "confidence_score": {
+            "label": "Confidence",
+            "format": "number"
+          }
+        }
+      }
+    }
+  }
+}

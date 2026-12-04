@@ -1,0 +1,146 @@
+{
+  "name": "Automated Invoice, Receipt & Bank Statement OCR + Math Guard to QuickBooks / Xero / Peppol & Slack (Apify ACT-028)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ap-invoice-reconcile",
+        "responseMode": "lastNode"
+      },
+      "id": "webhook-invoice-intake",
+      "name": "Incoming Invoice / Bank Statement Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://bifrost-data--invoice-bank-statement-ocr-erp-reconciler.apify.actor/reconcile",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"documents\": {{ JSON.stringify($json.documents || [{\n    \"fileUrl\": $json.fileUrl,\n    \"fileName\": $json.fileName,\n    \"base64Data\": $json.base64Data,\n    \"pdfPassword\": $json.pdfPassword || null,\n    \"documentTypeHint\": $json.documentTypeHint || \"auto\"\n  }]) }},\n  \"exportFormats\": {{ JSON.stringify($json.exportFormats || [\"json\", \"quickbooks_csv\", \"xero_csv\", \"peppol_ubl_xml\", \"facturx_cii_xml\", \"ariba_cxml\"]) }},\n  \"strictMathReconciliation\": true,\n  \"dedupeBySha256\": true,\n  \"quickbooksCsvColumns\": \"4_column\",\n  \"includeInlineExports\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "apify-ocr-reconciler",
+      "name": "Bifrost Standby /reconcile (ACT-028)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.records && $json.records[0] ? $json.records[0].math_reconciled : false }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "route-match-vs-exception",
+      "name": "Decimal Math Reconciled?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ERP_POST_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.records[0]) }}"
+      },
+      "id": "push-erp-matched",
+      "name": "Post Verified CSV & Peppol/cXML to ERP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1060,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.FINANCE_EXCEPTION_SLACK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  text: 'AP Math Discrepancy Flagged: ' + ($json.records[0]?.document_number || $json.records[0]?.file_name || 'N/A')\n    + ' | Status: ' + ($json.records[0]?.reconciliation_status || 'DISCREPANCY_FLAGGED')\n    + ' | Rows: ' + JSON.stringify($json.records[0]?.discrepancy_rows || [])\n}) }}"
+      },
+      "id": "alert-ap-exception",
+      "name": "Alert Finance Team on Discrepancy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1060,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Incoming Invoice / Bank Statement Webhook": {
+      "main": [
+        [
+          {
+            "node": "Bifrost Standby /reconcile (ACT-028)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bifrost Standby /reconcile (ACT-028)": {
+      "main": [
+        [
+          {
+            "node": "Decimal Math Reconciled?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decimal Math Reconciled?": {
+      "main": [
+        [
+          {
+            "node": "Post Verified CSV & Peppol/cXML to ERP",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert Finance Team on Discrepancy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

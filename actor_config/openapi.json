@@ -1,0 +1,101 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Invoice, Receipt & Bank Statement OCR to QuickBooks, Xero & Peppol XML (Math-Verified API & MCP)",
+    "version": "1.0.0",
+    "description": "Synchronous Standby HTTP (/reconcile) and Streamable MCP (/mcp) server for deterministic double-entry financial document OCR, bank running-balance verification, and 5-format ERP/e-Invoicing compilation."
+  },
+  "servers": [
+    {
+      "url": "https://bifrost-data--invoice-bank-statement-ocr-erp-reconciler.apify.actor"
+    }
+  ],
+  "paths": {
+    "/healthz": {
+      "get": {
+        "summary": "Sub-millisecond Standby readiness & capability probe",
+        "responses": {
+          "200": {
+            "description": "Server ready"
+          }
+        }
+      }
+    },
+    "/reconcile": {
+      "post": {
+        "summary": "Synchronously extract, OCR, math-reconcile, and export QuickBooks/Xero/Peppol/Factur-X/cXML",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "documents"
+                ],
+                "properties": {
+                  "documents": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "exportFormats": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "strictMathReconciliation": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "dedupeBySha256": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                }
+              }
+            },
+            "application/pdf": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/jpeg": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Math-verified financial records & compiled ERP exports"
+          },
+          "422": {
+            "description": "RFC 9457 application/problem+json self-healing diagnostic ($0.00 charged)"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "summary": "Streamable HTTP Model Context Protocol (MCP) JSON-RPC 2.0 endpoint",
+        "responses": {
+          "200": {
+            "description": "MCP JSON-RPC 2.0 response"
+          }
+        }
+      }
+    }
+  }
+}

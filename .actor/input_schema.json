@@ -1,0 +1,88 @@
+{
+  "title": "Invoice, Receipt & Bank Statement OCR to QuickBooks, Xero & Peppol XML Input",
+  "description": "Pass PDF or image URLs (S3/Drive/Dropbox/HTTPS), .zip archives, or Base64 buffers. Runs hybrid vector/ONNX OCR extraction, verifies Decimal double-entry & running balances, and compiles QuickBooks, Xero, Peppol UBL 2.1, Factur-X CII & SAP Ariba cXML.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "documents": {
+      "title": "Documents (PDF / Image / ZIP URLs or Base64 Payloads)",
+      "type": "array",
+      "description": "Array of financial documents. Each item supports 'fileUrl' (HTTPS/presigned URL) OR 'base64Data' + 'fileName', optional 'pdfPassword' (for encrypted bank e-Statements), and 'documentTypeHint' ('auto' | 'invoice' | 'receipt' | 'bank_statement' | 'purchase_order').",
+      "editor": "json",
+      "default": [
+        {
+          "fileName": "demo_saas_invoice_eur.pdf",
+          "base64Data": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgaHR0cDovL3d3dy5yZXBvcnRsYWIuY29tCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZCAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjIgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago0IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGRPYmxpcXVlIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMyAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9UaW1lcy1Sb21hbiAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjQgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Db250ZW50cyAxMCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA5IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgOSAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0F1dGhvciAoXChhbm9ueW1vdXNcKSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIwMjA1MDAxNCswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIwMjA1MDAxNCswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gd3d3LnJlcG9ydGxhYi5jb20pIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoXChhbm9ueW1vdXNcKSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNiAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDM2NDUKPj4Kc3RyZWFtCkdhdG4sZ04pJTwmcixsSidRXlRcOjI1SmolTiMyW1A6Yko4ZzFBR0NtOzE8YjA0XXNLUjdPLEA7OyQobCpeMSRickFTU1UzaFgpYUcpPTAsNmRQOGpkZj8yVi8qWSpYclo+Sy5wTE4/NkhLTGIvRFkyP1A8JFhES2wmSjVbSipkIihhSnBsOCY5RGY1RE1mb0VNLWBdLWJMUFJqVmBjNUs1akBCcyI6V1I3KkFFLVZrRjVUSzEnS14mM2Q2V1MjUUp0ZllNUiNYSVg6WD0pdVxuZzVKJGYzTFg+a1NkKkZUaFdxJm4oNj5scyNXYSY4NUFdKDs7UE0sYlpuXnAhbUlVKCsjUUw9IlZyOywzPklfQW9bMCFGKCViNz9oRDB0M1o5aFJydFBjQC5IZmErb2AzaUs0WGZDMT9TKnFvXiFFM0knKDtmPGhlODtkI3RzPFxdaCZRPVk9UENJMChVYycuRDJLY0E4WV0zIlVDM0EmJFVrJEg9dDlzOWwzbldjMVxJWklFaztNTGI9R2tVPEozaEVpX2Y5W1Irb1FIPC1wLVRfZ3JwJj4+YkZRO2NUcCsrLE9ldF9MNTBIZlhUZi0xXj51MDg3ZmxIWjlvc1RQUGRaWkRAMmtIJmNkbmQuYE1vZmY1b3MkVClwXCZMQkVgM11RVyxsVihrKChxcV4xbDxAQUtOWWJPMWlGLTNpQ1tINSpwRFU+UzNda0ZtUzZHVVkiJjRWNyVoQVFIIy1DXEFjQzdyL21CJjpJIVwoaz06aFQvNCtNW2dUQT5mZGhoSTJDdTYpZ0JkJSFCbkA2QlhlVGBoSVpDSzNRZ1csKT5NbjVsJF5ZbUIwZmtgWlNJYmQxS0wwMTdLTictc21DcT1eOSRkdXRSblo9R29tcFhOKm0vUUpxZ1A7WW5NXkUpXzZYTlQkJzlgMV5sc2FLJjJJVS1fSShxITUjSC5HaFk9QUVII11AaT5YTilGLWFFYktOVkg0SCpDY1pxQUt0UVUwZlVZZF9ROS1FbFE6OSJTcT1YJnRTTDBMWGc/PE10KzNMPjUwZkc7ckJJXUguTyk5KG06SVhfTjxUYWhUREpGPjxZIiQqUnFLRG8iaTk/L0pzNU5fdT1jYFQucVdbVk5fMENAQDMjZD9pb1A0LExJVzljckVANURaaHNYWzQyJ1EhXWBgODdxPil1VlhrM2Jbc1RmWCY6UFArIVU0PjlkRVhcJSdEalE0NVdpUiZnZkxjWlNpbTZCZF8wYS8uXTJUckdbcTFsMEFRY1kkL29ELmo4MzRmcyUuYmA4Rjg4bkRILDNfVjo+OmRnODw7MFhXKlFUalhySlVbUltUP0doX2VqP11WWjInZjczLWNAPlBJamU/Qk8oRDMpajBVWWJGVyhtVzxURWdqSGo2azM1ZGBEMmQsLVRpZidMSjArNjNRbz5RJiw8ZUFOWztnXjxvYHMyRW1vUz1HWCMmXThjNGs8UCNJczFVKm9KXyg9PEdyJV9nITtaXUM9XF1ZZ20wMitMQCM8KzEsKFRqOVAiZ0RnKDYsV2JpLGFMXFE5bU9UQTE5IT4hQS5WcTMjVj8tSFBiMl0pSHJJTktrWlI4ZDVpY2UmdCZeTlFATG9uV09CWis5JEhFdVs2X2NkT09TVlInKGE4UVBSST8wKTxfbVZtSjBTbVRnMHJUViZqV2EyTTFwS2w0JiFlLDonazZoVlJJSEtSNjBpbiU9QG5BdTo9N288c1YodU0xKjpEUjxbPzIuKjRHQTxLNjpGSj5pXW1JPmtLXmkxXmVgOylRNGRjUFpaTHFSOjAoQWc1TEpWR0QkRytKRlE6U25DaF8iMDk2KVpcS2hBOHJDNkM4ZmxcZklDRWJIb1FPWGc2OFc7PzAkakhCdFBWKz1qRmg5RFtXNGQ7ciZBPEBeMG5gN007Qy46NzkoRFtQbUFnSWUxMzxUXihXQjQhQkB0TEcmKyJAciktdS41OlZlIVo9ayhmK2wlQkpxR1VQNjMjZUBJKjc6VktsXjcwUj8oIVhpJTQyYF8vRShsRC9jW01EbW5iMzJjbidiNGJePS8qUFxRRjQzK01zQGxyImVySTZcZCdgJUFjS3RuWFcjZ3FcUWM7MnFjbSo7Nk8iJDVIJFZvSztDZWotbFFuYGpbZ1MmMUowaGVZWlZpOF5hc2ReNlxGKUB1KG1sVUllWytPOzwmcUc4NjR0SmhdajJoL2IiIzFJTkpbImlBS2NFNj8nNzc5ViRRaFY2Oz9nQmIsalIwUVw5JVZHUWYxbGVOYi1iaicuRiVNWEwuUTA9b2JONj9LRT85NkFKYT4zTVBcKDpyLFAoIUBmJiQ/RT9iamkiYT0yX14tdEVXWyM1QkY+U1RZQGleV29uaj0ybGc1PjhRVVM9OTZGJiQtJTlTRzUidFY1dFxna2FQLSZodTQvL2VdKj51RT9vWWBPUzJGLUo0ZF5rK2Y5azlyTileZ1xDO0pWcCE8ZWlkKz5caTQiX3BELDxfUWpkKVJNWWlbLS82TTcrKCtmLyYiJy5pUzctMCgyLmk1MTs9ZzUrOkApOmo4RDhCXDdKTm8lW1dPKS80RERmI2dHXTFBMVhXIkY6PEchXEttPCdqakAkWD5NY11TamFkLEBcO2FyQ0xhOUxbJEZdals3XV1XZE9CWlc5Vks9VUlfQ2pRUGJUK2lmLFBaOCxnXU1RZ0teMC9kM0hIV0pJRWIjLVY6PTwqRDM9PFNCbU5aZWFGR1xgITspKF5FIitiTWRxWlliNVVZXExzP1ZVWz5kYUJpZU9hUEsxXk8/TFcqIlkxQlE8KmFYbVhQcyYnT3VpNVk4YT1bL1ViXj8oLF10ZmFURycyZTkyWiNjZEdVKjJdJT5calkxPnE/WFNdIkg7UmFuXVRtSGtXX0VEIz1iOGFMVSMnUVtSMi41ciMuZ20nJ085I2BoWj0lXDswT1ZfTiRzN0hsJFBqKmBEaD5pWzMpTmVeaS9XKyFcZmhGcz9dPjk1VF9eRkokWzYicmZTLlVDRW5mTyUraGw0OSUsXjlhUSIsST4mZyZtVS5hbFtpQj5MOCpeYUAlaU1mUUkpYjomJ0BcYE0yNVw0YjElJ2JaViJabVAiZyowI201LXFRVmYyNCoqbltMLTt1KltSNTBwUHBnXCYsKV5pKFVHXHFJIU5WO05iRzpAPVBRVCQyN3UyLisjNkk5cy5GVG0/dWMzVl5xck5WIiVjJkMwcCJRKGBWTV9vLWwiPEFobyVYaUB0RC9ALiNVXGNOQyZfLlA5ZTVNPSdbJEEpSidJVFoiPTJBR2VtOGxiVCRbcV5PR3QvLVMjUVVLP0ZLKEcrZkYmQComUikob1U3LiM0RWRvPmN1dW5fTmw1aDhtUzIjTUhqdC4ldDUkdE4tXXIvPGRHQ0ZPYTdZaVkiJE8wNCRBSmVBXEFfcEQ6QnRFSGk0J25eZ20rYllYI0oqQF9gVG1BPHJyQmppcFEpJHVUPyw/alQuYTglPnFfL0ZjLHFgUWE8LVdWUyc8KlEsJUVfKyNQTF9xLDljRzZXNF5caElNWFdxbmA1WFJwWy0kLFM1Xj8lXj0xcURsXVhSWDJTNnBcT1FHJkJ1InAvOjdgNCYqZ1ZcXmYncT1sP1c9SjdKRyQzVzk8aHNUaVRVMi0wO2RnbC9kUDBIOl9MNkVhPSo8MjozLG9TbVc3dVU3Z1t0I1FxW01VKCg0MF5EVF1XKWE+TnJySm06cz5xIV1FPUJwaCliUnJzSEpSKyoqInRXL1U+ZlNZIUVYWicrcChmMjNtT19QMjM9SyMnJ1lsSjsnRlwqQl4ncy9GTkloMSdfTSFBcWFDbnJqY101TipBNzFhNzFxbGRxaUpyNU1cPCRfIS9xYz1QTDFgPjY8R3JcTFdeaG5Gb2RuMykidFc7RmNQITU6VURzJzMqM150TExCMzxbRDshQ2NoXkFTbV88OURaayhuQFNeYlRSOyUrXCduWUZoUmg5RW0nMypoK1BSNHFvUDpuJldJMlVGXzpMcj1qNjUwTmM1KDA5WF06LSdIV1lRYjcmMUlPX1ddL3BRWWFaQjolQyVfWWdObGsxcy5AJWRoUlpYaFppY2JkWT8hdTExa2UkSitpRmhLJ11DQ3Vwa2dwUCtUMzk7KE5bJ0VbcUdgTERsMTlfL0A2NUQqcG9RKF5qZUN1OXRTdDc3clcrV3Blb3VlWVJTQ1gvVS91My06JFpXTGJpQmslLkM+X0YpUTp0Ijs4ISw6OCRVV2ErKVY/QTFcYGQyZWk8aF9ANTIrLjE3Q15CPkRzSF4mIk5PU3JxZSwhLVkvPCxKQ040WTlfTnU7aSs0XGpvUVw3IlQ5LWYnRkJiMVdeIV1JUUxuRStRb01HMjJFN0RCKFFpUE1QLThbRGVKNG1MV2xvT1loVD0jVCZiLTFodXAtK0UtLjFeYigjJlJbJ1tgQDknSTAiSU8+PWk0L0Naak4qYnIlYVdhcC9WWGgmcTA7aVcnTWpbKyxcXC1LNC8vUzwiWEdnOnMnWls3JyQvRWIxQC5YbFIpOF9SXmVMJidVbGkzSyxBOGdEalAsPUc/PSonMz0/VnBWLWJtNFgqVkNmLzJUJVJVb0g/XVFON0xzbmRXOVlIJjJvX24lVDwiaUJtSSNLYVsvNCZmOSEmRTBVdGNgQCgkSVJZJClya1w6US87R1FIPUxfQTAlJztGInJRJytJQCMtP1kqczI0TktIaFsqQSouOTRsNWlHWkBxQywkPWVbJy9oVUdLZ0xGXD5tLT9xSyxkP1FVZypcSUReQV85ODtockdZTCNobSt0JWg9cy9TSzRga2dLYS1aXC9IMFg5SWZsUyhAKGN+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDExCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA3MyAwMDAwMCBuIAowMDAwMDAwMTM0IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDM1MyAwMDAwMCBuIAowMDAwMDAwNDcyIDAwMDAwIG4gCjAwMDAwMDA1ODEgMDAwMDAgbiAKMDAwMDAwMDc4NSAwMDAwMCBuIAowMDAwMDAwODUzIDAwMDAwIG4gCjAwMDAwMDExMzYgMDAwMDAgbiAKMDAwMDAwMTE5NSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzwxNjc4Yzk0NWZhZjMyZDg4YTBkMzU1ZTMyYjdkYjUxOT48MTY3OGM5NDVmYWYzMmQ4OGEwZDM1NWUzMmI3ZGI1MTk+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAoaHR0cDovL3d3dy5yZXBvcnRsYWIuY29tKQoKL0luZm8gOCAwIFIKL1Jvb3QgNyAwIFIKL1NpemUgMTEKPj4Kc3RhcnR4cmVmCjQ5MzIKJSVFT0YK",
+          "documentTypeHint": "auto"
+        }
+      ]
+    },
+    "exportFormats": {
+      "title": "ERP & E-Invoicing Export Formats",
+      "type": "array",
+      "description": "Choose any combination of 'json', 'quickbooks_csv', 'xero_csv', 'peppol_ubl_xml', 'facturx_cii_xml', and 'ariba_cxml'.",
+      "editor": "stringList",
+      "default": [
+        "json",
+        "quickbooks_csv",
+        "xero_csv"
+      ]
+    },
+    "strictMathReconciliation": {
+      "title": "Strict Decimal Math & Running-Balance Reconciliation",
+      "type": "boolean",
+      "description": "When true, verifies line-item extensions, tax breakdowns, grand totals, VAT/IBAN checksums, and continuous multi-page bank running balances, flagging even a $0.01 discrepancy.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "ocrLanguages": {
+      "title": "Local OCR Languages",
+      "type": "array",
+      "description": "Built-in local CPU OCR language codes ('en', 'de', 'fr', 'es', 'ko', 'ja'). Zero external paid LLM/OCR API calls.",
+      "editor": "stringList",
+      "default": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "ko",
+        "ja"
+      ]
+    },
+    "dedupeBySha256": {
+      "title": "Deduplicate Identical Files by SHA-256 ($0 Charge on Duplicates)",
+      "type": "boolean",
+      "description": "Automatically skip duplicate receipts or invoices sharing an identical SHA-256 hash within the same batch at $0.00.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "quickbooksCsvColumns": {
+      "title": "QuickBooks Bank Statement CSV Layout",
+      "type": "string",
+      "description": "Select '4_column' (Date, Description, Credit, Debit) or '3_column' (Date, Description, Signed Amount) for bank statement exports.",
+      "enum": [
+        "4_column",
+        "3_column"
+      ],
+      "default": "4_column",
+      "editor": "select"
+    },
+    "includeInlineExports": {
+      "title": "Include Compiled CSV/XML Text Inline in JSON Output",
+      "type": "boolean",
+      "description": "Attach compiled CSV/XML strings directly inside 'inline_exports' for zero-hop Make/n8n/MCP consumption alongside Key-Value Store URLs.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "retainFiles": {
+      "title": "Retain Temporary Scratch Files (Default False = Zero-Retention)",
+      "type": "boolean",
+      "description": "Default false: overwrites and purges /tmp scratch buffers immediately after processing each batch.",
+      "editor": "checkbox",
+      "default": false
+    }
+  },
+  "required": [
+    "documents"
+  ]
+}
